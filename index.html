@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>計算ヒーロー03</title>
-  <meta property="og:title" content="計算ヒーロー03">
-    <meta property="og:description" content="【１年算数たし算ひき算】３つの数の計算の練習アプリです。">
-    <meta property="og:type" content="website">
+  <title>計算ヒーロー - ３つのかずのけいさん</title>
+  <!-- ファビコン: 3番目のヒーロー「サンシャイン」SVGアイコン -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Ccircle cx='30' cy='35' r='28' fill='%23eab308' opacity='0.2'/%3E%3Cpath d='M18 28 L6 58 L22 52 L30 58 L38 52 L54 58 L42 28 Z' fill='%23eab308'/%3E%3Crect x='20' y='26' width='20' height='24' rx='4' fill='%23fde047' stroke='%23eab308' stroke-width='2'/%3E%3Cpath d='M30 30 L32 34 L36 34 L33 37 L34 41 L30 38 L26 41 L27 37 L24 34 L28 34 Z' fill='%23ffffff'/%3E%3Crect x='19' y='44' width='22' height='4' rx='1' fill='%23b45309' stroke='%231e293b' stroke-width='0.8'/%3E%3Ccircle cx='30' cy='18' r='11' fill='%23eab308'/%3E%3Cpath d='M22 17 Q30 11 38 17 Q30 23 22 17 Z' fill='%231e293b'/%3E%3Ccircle cx='26' cy='17' r='1.5' fill='%2338bdf8'/%3E%3Ccircle cx='34' cy='17' r='1.5' fill='%2338bdf8'/%3E%3Cpath d='M30 7 L30 2 M30 7 L26 4 M30 7 L34 4' stroke='%23fde047' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Canvas Confetti -->
@@ -187,18 +188,21 @@
             <circle cx="85" cy="23.5" r="2" fill="#ffffff"/>
             <!-- 金のヒーローアンテナ -->
             <path d="M 80 10 L 80 1 M 80 10 L 74 4 M 80 10 L 86 4" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="80" cy="1" r="3" fill="#fef08a"/>
           </svg>
         </div>
 
-        <!-- ボタンエリア（色維持） -->
-        <div class="mb-3 z-10 w-full max-w-sm flex gap-3 px-2">
-          <button onclick="startGameFromTitle()" class="flex-1 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3 px-4 rounded-2xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka border-2 border-white">
-            <span class="text-lg sm:text-xl">▶</span>
+        <!-- ボタンエリア（色維持・3ボタン横並び） -->
+        <div class="mb-3 z-10 w-full max-w-lg flex gap-2 sm:gap-3 px-2">
+          <button onclick="startGameFromTitle()" class="flex-1 min-w-0 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-sm sm:text-xl py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-play text-xs sm:text-base"></i>
             <span>スタート</span>
           </button>
-          <button onclick="openZukanModal()" class="flex-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 hover:from-cyan-500 hover:to-indigo-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3 px-4 rounded-2xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka border-2 border-white">
-            <span class="text-lg sm:text-xl">📖</span>
+          <button onclick="openLoadModal()" class="flex-1 min-w-0 bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-sm sm:text-xl py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl shadow-[0_5px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-key text-xs sm:text-base"></i>
+            <span>つづきから</span>
+          </button>
+          <button onclick="openZukanModal()" class="flex-1 min-w-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 hover:from-cyan-500 hover:to-indigo-600 text-white font-black text-sm sm:text-xl py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-book-open text-xs sm:text-base"></i>
             <span>ずかん</span>
           </button>
         </div>
@@ -237,12 +241,17 @@
             <div class="w-12 sm:w-20 bg-rose-200 h-2 sm:h-3 rounded-full overflow-hidden border border-rose-300">
               <div id="bonus-meter-bar" class="bg-gradient-to-r from-amber-400 to-rose-500 h-full w-0 transition-all duration-300"></div>
             </div>
-            <span id="bonus-meter-text" class="text-[9px] sm:text-xs font-bold text-rose-700 font-fredoka whitespace-nowrap">0/50</span>
+            <span id="bonus-meter-text" class="text-[9px] sm:text-[10px] font-black text-rose-600 font-fredoka whitespace-nowrap">0/50</span>
           </div>
 
-          <button onclick="openZukanModal()" class="bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5">
-            <span>📖</span>
+          <button onclick="openZukanModal()" class="bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-[10px] sm:text-xs px-2 sm:px-2.5 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5 whitespace-nowrap flex-shrink-0">
+            <i class="fa-solid fa-book-open"></i>
             <span>ずかん</span>
+          </button>
+
+          <button onclick="openSaveModal()" class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-[10px] sm:text-xs px-2 sm:px-2.5 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5 whitespace-nowrap flex-shrink-0">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>セーブ</span>
           </button>
         </div>
       </div>
@@ -488,6 +497,79 @@
         <span>あつめたヒーロー: <span id="zukan-count" class="font-black text-rose-600 font-fredoka text-sm">0</span> / 20</span>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 【モーダル 4】セーブ（あいことば表示） -->
+  <!-- ========================================== -->
+  <div id="save-modal" style="z-index: 10000;" class="fixed inset-0 bg-emerald-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-4 relative">
+      <div class="flex items-center gap-2 text-emerald-700 font-black text-lg sm:text-2xl font-fredoka">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>あいことば（セーブ）</span>
+      </div>
+      <p class="text-xs sm:text-sm font-bold text-gray-600 text-center">
+        この 7けたの すうじを メモしておくと、<br>つぎに「つづきから」あそべるよ！
+      </p>
+      <div class="w-full bg-emerald-50 border-3 border-emerald-300 rounded-2xl py-4 px-3 flex items-center justify-center shadow-inner">
+        <span id="save-code-display" class="text-4xl sm:text-5xl font-black tracking-[0.2em] text-emerald-700 font-fredoka select-all">0000000</span>
+      </div>
+      <div class="flex gap-3 w-full">
+        <button onclick="copySaveCode()" class="flex-1 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-sm sm:text-base py-2.5 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 border-2 border-white">
+          <i class="fa-solid fa-copy"></i>
+          <span id="copy-btn-text">コピーする</span>
+        </button>
+        <button onclick="closeSaveModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-black text-sm sm:text-base py-2.5 rounded-2xl shadow-[0_4px_0_#9ca3af] active:translate-y-1 active:shadow-none transition-all">
+          とじる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 【モーダル 5】つづきから（あいことば入力テンキー） -->
+  <!-- ========================================== -->
+  <div id="load-modal" style="z-index: 10000;" class="fixed inset-0 bg-emerald-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-2 sm:p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-3 relative">
+      <div class="flex items-center justify-between w-full">
+        <div class="flex items-center gap-2 text-emerald-700 font-black text-base sm:text-xl font-fredoka">
+          <i class="fa-solid fa-key"></i>
+          <span>あいことばを いれてね</span>
+        </div>
+        <button onclick="closeLoadModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold w-8 h-8 rounded-full flex items-center justify-center text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- 入力表示枠 -->
+      <div class="w-full bg-emerald-50 border-3 border-emerald-300 rounded-2xl py-2.5 px-4 flex items-center justify-center min-h-[56px] shadow-inner">
+        <span id="load-code-input-display" class="text-3xl sm:text-4xl font-black tracking-[0.22em] text-gray-800 font-fredoka">_______</span>
+      </div>
+
+      <p id="load-error-msg" class="text-xs font-black text-rose-600 min-h-[16px] text-center"></p>
+
+      <!-- 画面テンキー -->
+      <div class="grid grid-cols-3 gap-2 w-full">
+        <button onclick="pressLoadKey('1')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">1</button>
+        <button onclick="pressLoadKey('2')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">2</button>
+        <button onclick="pressLoadKey('3')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">3</button>
+        <button onclick="pressLoadKey('4')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">4</button>
+        <button onclick="pressLoadKey('5')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">5</button>
+        <button onclick="pressLoadKey('6')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">6</button>
+        <button onclick="pressLoadKey('7')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">7</button>
+        <button onclick="pressLoadKey('8')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">8</button>
+        <button onclick="pressLoadKey('9')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">9</button>
+        <button onclick="clearLoadKey()" class="bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 font-black text-sm py-2.5 rounded-2xl shadow-[0_3px_0_#d97706] active:translate-y-1 active:shadow-none">けす</button>
+        <button onclick="pressLoadKey('0')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-gray-900 font-black text-2xl py-2.5 rounded-2xl shadow-[0_3px_0_#10b981] active:translate-y-1 active:shadow-none font-fredoka">0</button>
+        <button onclick="backspaceLoadKey()" class="bg-rose-100 hover:bg-rose-200 border-2 border-rose-300 text-rose-800 font-black text-lg py-2.5 rounded-2xl shadow-[0_3px_0_#e11d48] active:translate-y-1 active:shadow-none">
+          <i class="fa-solid fa-delete-left"></i>
+        </button>
+      </div>
+
+      <button onclick="submitLoadCode()" class="w-full bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-lg py-2.5 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all border-2 border-white">
+        けってい！
+      </button>
     </div>
   </div>
 
@@ -1027,7 +1109,7 @@
         isLocked = true;
         playSound('correct');
         slotText.innerText = val;
-        slotText.className = "text-rose-600 font-black text-3xl sm:text-5xl z-10 font-fredoka";
+        slotText.className = "text-red-600 font-black text-3xl sm:text-5xl z-10 font-fredoka";
 
         const pts = isHintUsedCurrentProblem ? 2 : 4;
         totalScore += pts;
@@ -1685,6 +1767,175 @@
       startStage(true);
     }
 
+    // ==========================================
+    // 12. 7桁「あいことば」（暗号化セーブ／ロード）
+    // ==========================================
+    let loadCodeInputStr = '';
+
+    function encodeSaveCode(heroCount, dotCount, score) {
+      const h = Math.max(0, Math.min(20, Math.floor(heroCount)));
+      const d = Math.max(0, Math.min(99, Math.floor(dotCount)));
+      const s = Math.max(0, Math.min(999, Math.floor(score)));
+      const raw = h * 100000 + d * 1000 + s;
+      const encoded = ((raw * 3719) + 1842731) % 10000000;
+      return String(encoded).padStart(7, '0');
+    }
+
+    function modInverse(a, m) {
+      let m0 = m, x0 = 0n, x1 = 1n;
+      let aa = ((a % m) + m) % m;
+      while (aa > 1n) {
+        const q = aa / m0;
+        [aa, m0] = [m0, aa % m0];
+        [x0, x1] = [x1 - q * x0, x0];
+      }
+      return x1 < 0n ? x1 + m : x1;
+    }
+
+    function decodeSaveCode(codeStr) {
+      if (!/^\d{7}$/.test(codeStr)) return null;
+      const encoded = BigInt(codeStr);
+      const MOD = 10000000n;
+      const OFFSET = 1842731n;
+      const INV = modInverse(3719n, MOD);
+      const diff = ((encoded - OFFSET) % MOD + MOD) % MOD;
+      const raw = Number((diff * INV) % MOD);
+
+      const h = Math.floor(raw / 100000);
+      const d = Math.floor((raw % 100000) / 1000);
+      const s = raw % 1000;
+
+      if (h < 0 || h > 20 || d < 0 || d > 99 || s < 0 || s > 999) {
+        return null;
+      }
+      return { heroCount: h, dotCount: d, score: s };
+    }
+
+    function openSaveModal() {
+      playSound('tap');
+      const code = encodeSaveCode(unlockedHeroIds.length, connectedDotCount, totalScore);
+      const disp = document.getElementById('save-code-display');
+      if (disp) disp.innerText = code;
+      const copyText = document.getElementById('copy-btn-text');
+      if (copyText) copyText.innerText = 'コピーする';
+
+      const modal = document.getElementById('save-modal');
+      if (modal) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function closeSaveModal() {
+      playSound('tap');
+      const modal = document.getElementById('save-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function copySaveCode() {
+      const disp = document.getElementById('save-code-display');
+      if (!disp) return;
+      const text = disp.innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        playSound('cherry');
+        const copyText = document.getElementById('copy-btn-text');
+        if (copyText) copyText.innerText = 'コピーしたよ！';
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function openLoadModal() {
+      playSound('tap');
+      loadCodeInputStr = '';
+      updateLoadInputDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+      const modal = document.getElementById('load-modal');
+      if (modal) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function closeLoadModal() {
+      playSound('tap');
+      const modal = document.getElementById('load-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function updateLoadInputDisplay() {
+      const disp = document.getElementById('load-code-input-display');
+      if (disp) {
+        disp.innerText = loadCodeInputStr.padEnd(7, '_');
+      }
+    }
+
+    function pressLoadKey(digit) {
+      if (loadCodeInputStr.length >= 7) return;
+      playSound('tap');
+      loadCodeInputStr += digit;
+      updateLoadInputDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+    }
+
+    function clearLoadKey() {
+      playSound('tap');
+      loadCodeInputStr = '';
+      updateLoadInputDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+    }
+
+    function backspaceLoadKey() {
+      playSound('tap');
+      loadCodeInputStr = loadCodeInputStr.slice(0, -1);
+      updateLoadInputDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+    }
+
+    function submitLoadCode() {
+      const err = document.getElementById('load-error-msg');
+      if (loadCodeInputStr.length !== 7) {
+        playSound('wrong');
+        if (err) err.innerText = '7けたの すうじを いれてね！';
+        return;
+      }
+
+      const decoded = decodeSaveCode(loadCodeInputStr);
+      if (!decoded) {
+        playSound('wrong');
+        if (err) err.innerText = 'あいことばが ちがうみたいだよ！';
+        return;
+      }
+
+      playSound('fanfare');
+      unlockedHeroIds = HEROES_DATA.slice(0, decoded.heroCount).map(h => h.id);
+      connectedDotCount = decoded.dotCount;
+      totalScore = decoded.score;
+      nextBonusScoreThreshold = (Math.floor(totalScore / 50) + 1) * 50;
+
+      updateHeroDock();
+      updateHeaderUI();
+      saveGameProgress();
+      closeLoadModal();
+      startGameFromTitle();
+    }
+
     function initApp() {
       loadGameProgress();
       initProblemPool();
@@ -1699,6 +1950,15 @@
     window.openZukanModal = openZukanModal;
     window.closeZukanModal = closeZukanModal;
     window.startGameFromTitle = startGameFromTitle;
+    window.openSaveModal = openSaveModal;
+    window.closeSaveModal = closeSaveModal;
+    window.copySaveCode = copySaveCode;
+    window.openLoadModal = openLoadModal;
+    window.closeLoadModal = closeLoadModal;
+    window.pressLoadKey = pressLoadKey;
+    window.clearLoadKey = clearLoadKey;
+    window.backspaceLoadKey = backspaceLoadKey;
+    window.submitLoadCode = submitLoadCode;
     window.toggleHint = toggleHint;
     window.closeDotModal = closeDotModal;
     window.closeHeroGetOverlay = closeHeroGetOverlay;
